@@ -1,0 +1,3 @@
+# Gameplay Flow
+
+The initial screen loads Level 1 with an empty board. The player toggles beads while the controller recalculates the selected column. Every toggle spends one move. If all targets match, the result dialog reports success. A Level 1 win can advance to Level 2. If the move budget reaches zero first, the result dialog reports failure. Reset returns the current level to its initial state.
