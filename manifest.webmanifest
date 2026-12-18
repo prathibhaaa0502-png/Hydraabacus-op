@@ -1,0 +1,10 @@
+{
+  "name": "Hydra Abacus",
+  "short_name": "Hydra",
+  "description": "Balance the delta in this two-level abacus puzzle.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#091725",
+  "theme_color": "#10243a",
+  "icons": [{"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
