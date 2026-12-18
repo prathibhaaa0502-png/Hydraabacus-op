@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Hydra Abacus — a two-level 2D abacus action puzzle.">
+  <title>Hydra Abacus — Delta Ledger</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Hydra Abacus home"><span class="brand-mark">H</span><span><b>HYDRA</b><small>ABACUS // DELTA LEDGER</small></span></a>
+      <div class="top-actions"><span class="status-pill"><i></i> SYSTEM ONLINE</span><button id="sound-toggle" class="icon-button" type="button" aria-pressed="true" title="Toggle sound">♫ Sound</button></div>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">G1134 · ACTION PUZZLE</p><h1>Balance the <em>delta.</em></h1><p class="intro">Slide the canal beads. Match every column before your move budget runs dry.</p></div>
+      <div class="hero-stamp"><span>FIELD</span><b>03</b><span>ABACUS ARRAY</span></div>
+    </section>
+    <section class="game-layout" aria-label="Game area">
+      <div class="game-panel">
+        <div class="panel-head"><div><span class="eyebrow">ACTIVE CHALLENGE</span><h2 id="level-name">Level 1 · Starter Channel</h2></div><span id="level-tag" class="level-tag">01 / 02</span></div>
+        <div class="mission"><span class="mission-icon">◎</span><p id="mission-text">Balance the three column sums to unlock the ledger.</p></div>
+        <div class="board-wrap">
+          <div class="board-topline"><span>CONFLUENT-CANAL ARRAY</span><span>← SLIDE BEADS →</span></div>
+          <div id="abacus" class="abacus" aria-label="Abacus board"></div>
+          <div class="board-legend"><span><i class="legend-bead"></i> Active bead</span><span><i class="legend-target"></i> Target sum</span><span><i class="legend-lock"></i> Floodgate lock</span></div>
+        </div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite">Select beads to begin balancing.</div>
+        <div class="game-actions"><button id="reset-button" class="button button-quiet" type="button">↻ Reset level</button><button id="next-button" class="button button-primary" type="button" disabled>Next level →</button></div>
+      </div>
+      <aside class="side-panel">
+        <div class="stat-card moves-card"><span class="eyebrow">MOVES REMAINING</span><div class="big-stat" id="moves-left">18</div><div class="meter"><span id="move-meter"></span></div><small id="move-hint">Stay within the move budget.</small></div>
+        <div class="stat-card"><span class="eyebrow">LEDGER STATUS</span><div class="ledger-status"><span id="status-dot" class="status-dot"></span><b id="ledger-status">UNBALANCED</b></div><div class="target-list" id="target-list"></div></div>
+        <div class="tip-card"><span class="eyebrow">FIELD NOTE</span><p id="tip-text">Tap a bead to slide it across the canal. Tap it again to return it.</p></div>
+        <div class="level-select"><span class="eyebrow">LEVEL SELECT</span><button class="level-button selected" data-level="0" type="button"><span>01</span><span>Starter Channel</span><b>›</b></button><button class="level-button" data-level="1" type="button"><span>02</span><span>Split-Lane Delta</span><b>›</b></button></div>
+      </aside>
+    </section>
+    <footer><span>HYDRA ABACUS · FIELD SIMULATOR</span><span>BUILT FOR CLEAR THINKING <b>◆</b></span></footer>
+  </main>
+  <div id="result-overlay" class="overlay" hidden>
+    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="result-symbol" id="result-symbol">✓</div><p class="eyebrow" id="result-kicker">LEDGER UNLOCKED</p><h2 id="result-title">Perfect balance.</h2><p id="result-copy">The canal is flowing again.</p><button id="result-action" class="button button-primary" type="button">Continue →</button>
+    </section>
+  </div>
+  <script src="game.js" defer></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
+</body>
+</html>
